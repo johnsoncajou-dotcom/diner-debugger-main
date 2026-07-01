@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+		<link rel="stylesheet" href="https://cdn.tlm.cloud/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">		
+		<link rel="stylesheet" href="https://cdn.tlm.cloud/fontawesome/5.15.2/css/all.css" integrity="sha384-+ioeoxQvfPYLCoZqU6XvHE+J8Wb3CogZo13PwI1Ptkv/fkzdPKA5nGUGMuzkS2Y9" crossorigin="anonymous">
+		<link rel="stylesheet" href="https://cdn.tlm.cloud/semantic-ui/2.4.1/semantic.min.css" integrity="sha384-YgbKRapHUUSMbq+ZTy6HzAc3nOtKW8oZRhS9lTj7hqfP716Y/fXkBZrN/ncXepKQ" crossorigin="anonymous">
+		<link rel="stylesheet" href="./css/style.css">
+		<title>Diner-on-Wheels</title>
+		<link rel="shortcut icon" type="image/png" href="./Images/truck.jpeg" />
+	</head>
+	<body>
+		<!-- header with title button and navigation bar -->
+		<header id="top">
+			<nav class="navbar navbar-expand-md navbar-dark bg-info fixed-top">
+				<a class="fa-2x text-light" href="./index.html">				
+					<i class="icon-padding fa fa-bus"></i>
+					Diner-on-Wheels
+                </a>
+				<button
+					class="navbar-toggler"
+					type="button"
+					data-toggle="collapse"
+					data-target="#navbarToggler"
+					aria-controls="navbarToggler"
+					aria-expanded="false"
+					aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<!-- button inside nav bar: "Home", "About Us", "View Menu"-->
+				<div class="collapse navbar-collapse justify-content-end text-light" id="navbarToggler">
+					<ul class="navbar-nav mt-2 mt-lg-0">
+						<li class="nav-item">
+							<a href="./index.html" class="nav-link active">Home</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="./html/aboutus.html">About Us</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="./html/menu.html">View Menu</a>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</header>
+
+		<!-- homepage with title and image -->
+		<div class="container-fluid justify-content-center text-center">
+			<!-- site title and subtitle -->
+			<div id="home">
+				<div class="info container-fluid mt-2 bg-info rounded text-light">
+					<h1 class="mt-4 fa-2x header name bigText fa">Diner-on-Wheels</h1>
+					<p class="header name sub-heading">Your favorite comfort food <i>on the go!</i></p>
+				</div>
+			</div>
+			<img
+				src="./Images/truck.jpeg"
+				alt="Diner-on-Wheels Food Truck"
+				class="mb-5 truck rounded-circle"
+			/>
+		</div>
+
+		<!-- footer with location search and social media links -->
+		<footer class="bg-info text-light">
+			<div class="ui vertical footer segment justify-content-center text-center bg-info text-light">
+				<div class="ui center aligned container">
+					<div class="ui stackable inverted grid justify-content-center mt-2">
+						<!-- search location nearest you-->
+						<div class="eight wide column footerDiv">
+							<h5 class="fa-2x footerText">
+								Location Nearest You
+							</h5>
+							<div class="ui right labeled input">
+								<input
+									type="text"
+									placeholder="Enter your Zip Code"
+									id="location"/>
+								<button
+									class="ui basic button"
+									data-toggle="modal"
+									data-target="#modal2"
+									onclick="showLocation(event)">
+									<i class="search icon"></i>
+									Search
+								</button>
+							</div>
+							<!-- search results modal -->
+							<div
+								class="modal fade"
+								id="modal2"
+								tabindex="-1"
+								role="dialog"
+								aria-labelledby="modalLabel"
+								aria-hidden="true">
+								<div class="modal-dialog" role="document">
+									<div class="modal-content">
+										<div class="modal-header">
+											<h2 class="text-center text-info">
+												Zip Code Entered:
+											</h2>
+											<br />
+											<h2 class="mt-0 ml-2 text-dark text-center justify-content-center fa fa-map-marker-alt ml-2" id="modalLabel"></h2>
+											<button
+												type="button"
+												class="close"
+												data-dismiss="modal"
+												aria-label="Close">
+												<span aria-hidden="true">&times;</span>
+											</button>
+										</div>
+										<div class="modal-body-2">
+											<h3 class="checkLocation text-info">Location Nearest You</h3>
+											<ul class="locationNearYou"></ul>
+										</div>
+										<div class="modal-footer">
+											<button
+												type="button"
+												class="btn btn-secondary"
+												data-dismiss="modal"
+												onclick="reload(event)">
+												Close
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- social media links -->
+						<div class="eight wide column text-center">
+							<h5 class="footerText fa fa-2x">
+								Find Us on Social Media:
+							</h5>
+							<br />
+							<ul class="footerText iTags fa fa-2x text-center">
+								<a href="#"><i class="icon-padding text-light fa fa-chess-knight"></i></a>
+								<a href="#"><i class="icon-padding text-light fa fa-chess-board"></i></a>
+								<a href="#"><i class="icon-padding text-light fa fa-chess-rook"></i></a>
+								<a href="#"><i class="icon-padding text-light fa fa-chess-bishop"></i></a>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<script src="https://cdn.tlm.cloud/jquery/3.3.1/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+		<script src="https://cdn.tlm.cloud/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+		<script src="https://cdn.tlm.cloud/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+		<script src="./js/location.js"></script>
+		<script src="./js/main.js"></script>
+		<script src="./js/payment.js"></script>
+	</body>
+</html>
